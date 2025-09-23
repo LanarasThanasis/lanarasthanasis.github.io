@@ -39,21 +39,20 @@ It runs on **GitHub Pages** with a **Cloudflare Worker backend** for dynamic fea
 
 github_page_files/
 ├── assets
-│ ├── css
-│ │ ├── base.css
-│ │ ├── theme-8bit.css
-│ │ ├── theme-fallout.css
-│ │ ├── theme-hacker.css
-│ │ ├── theme-mathematics.css
-│ │ └── theme-professional.css
-│ ├── favicons
-│ │ ├── favicon-512-8bit.png
-│ │ ├── favicon-512-fallout.png
-│ │ ├── favicon-512-hacker.png
-│ │ ├── favicon-512-mathematics.png
-│ │ └── favicon-512-professional.png
-│ └── js
-│   ├── site.js
-│   └── theme-toggle.js
-├── index.html
-└── .gitignore
+│   ├── css
+│   │   ├── base.css (4726 bytes)
+│   │   ├── theme-8bit.css (744 bytes)
+│   │   ├── theme-fallout.css (834 bytes)
+│   │   ├── theme-hacker.css (711 bytes)
+│   │   ├── theme-mathematics.css (912 bytes)
+│   │   └── theme-professional.css (755 bytes)
+│   ├── favicons
+│   │   ├── favicon-512-8bit.png (879533 bytes)
+│   │   ├── favicon-512-fallout.png (1586817 bytes)
+│   │   ├── favicon-512-hacker.png (1453695 bytes)
+│   │   ├── favicon-512-mathematics.png (1363886 bytes)
+│   │   └── favicon-512-professional.png (1124531 bytes)
+│   └── js
+│       ├── site.js (4257 bytes)
+│       └── theme-toggle.js (2240 bytes)
+└── index.html (5683 bytes)
