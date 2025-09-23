@@ -35,8 +35,9 @@ It runs on **GitHub Pages** with a **Cloudflare Worker backend** for dynamic fea
 
 ---
 
-## 📂 Structure
+## 📂 Project Structure
 
+```text
 github_page_files/
 ├── assets
 │   ├── css
