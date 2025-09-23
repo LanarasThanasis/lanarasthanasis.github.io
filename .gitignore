@@ -1,3 +1,11 @@
 /audit_site.py
 /FOLDER_STRUCTURE.txt
 /print_tree.py
+
+# OS
+.DS_Store
+Thumbs.db
+# Logs
+*.log
+# Python
+__pycache__/
