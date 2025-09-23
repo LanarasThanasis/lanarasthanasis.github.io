@@ -1,0 +1,29 @@
+/* ========= theme-professional.css =========
+   Clean, high-contrast, neutral UI
+*/
+html[data-theme="professional"] {
+  --bg: #0e1116;
+  --fg: #f5f7fa;
+  --muted: #bfc7d5;
+  --accent: #61dafb; /* calm cyan-blue */
+  --card: #12161d;
+  --border: #2a2f39;
+  --shadow: 0 12px 36px rgba(0,0,0,0.35);
+
+  --font-body: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui, sans-serif;
+  --btn-fg: #0a0c10;
+  --btn-bg: var(--accent);
+  --btn-bg-hover: #8be7ff;
+  --link-hover: #b9f0ff;
+}
+
+@supports (font-variation-settings: normal) {
+  @font-face {
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fv.woff2") format("woff2");
+  }
+}
+

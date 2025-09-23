@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-theme="professional">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Thanasis Lanaras — Portfolio (GitHub Pages)" />
+  <meta name="theme-color" content="#0f0f10" />
+
+  <title>Thanasis Lanaras — Portfolio</title>
+
+  <!-- Favicon (JS will swap this based on theme) -->
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicons/favicon-512-professional.png">
+
+  <!-- Base + themes -->
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/theme-professional.css">
+  <link rel="stylesheet" href="assets/css/theme-fallout.css">
+  <link rel="stylesheet" href="assets/css/theme-8bit.css">
+  <link rel="stylesheet" href="assets/css/theme-hacker.css">
+  <link rel="stylesheet" href="assets/css/theme-mathematics.css">
+
+
+  <script defer src="assets/js/theme-toggle.js"></script>
+  <script defer src="assets/js/site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="site-title">Thanasis Lanaras</h1>
+      <nav class="nav">
+        <button id="themeBtn" aria-label="Switch theme">Theme: professional</button>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Get in touch</a>
+        <a href="https://github.com/LanarasThanasis" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero">
+      <h2>Mathematician → Software Developer</h2>
+      <p>Python • C • Algorithms • Problem solving</p>
+      <p><a class="btn" href="#projects">See what I’m building</a></p>
+    </section>
+
+    <h3 class="section-title" id="projects">Projects</h3>
+    <section class="grid">
+      <article class="card" role="status" aria-live="polite">
+        <h4>Work in progress</h4>
+        <p>
+          I’m actively curating and polishing my repositories. This section will soon feature a
+          handful of focused projects that reflect my interests in algorithms, Python/C, and
+          practical tooling. For now, you can browse everything on
+          <a class="btn" href="https://github.com/LanarasThanasis" target="_blank" rel="noopener">GitHub</a>.
+        </p>
+      </article>
+    </section>
+
+    <h3 class="section-title" id="about">About</h3>
+    <section class="grid">
+      <article class="card">
+        <h4>Hello there!</h4>
+        <p>
+          I’m Thanasis, a mathematics (soon-to-be) graduate pivoting into software development. I’m
+          passionate about coding and problem solving, and driven by curiosity and a love of learning.
+          I’m eager to delve deeper into the world of programming—building projects that are clear,
+          useful, and well-crafted.
+        </p>
+      </article>
+    </section>
+
+    <h3 class="section-title" id="contact">Get in touch</h3>
+    <section class="grid">
+      <article class="card">
+        <h4>Contact details</h4>
+        <ul class="contact-list">
+          <li>
+            Email:
+            <a id="contactEmail" href="mailto:thanasis.d.lanaras@gmail.com">thanasis.d.lanaras@gmail.com</a>
+            <button class="copy-btn" data-copy="thanasis.d.lanaras@gmail.com" aria-label="Copy email">Copy</button>
+          </li>
+          <li>
+            LinkedIn:
+            <a href="https://www.linkedin.com/in/thanasis-lanaras" target="_blank" rel="noopener">linkedin.com/in/thanasis-lanaras</a>
+          </li>
+          <li>
+            Mobile:
+            <a href="tel:+30[removed]">+30 [removed]</a>
+            <button class="copy-btn" data-copy="+30[removed]" aria-label="Copy phone">Copy</button>
+          </li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h4>Send a quick message</h4>
+        <!-- No-backend: opens the user's email app with prefilled content -->
+        <form id="contactForm" novalidate>
+          <input type="text" name="hp_topic" id="hp_topic" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;">
+          <div class="field">
+            <label for="senderEmail">Your email</label>
+            <input id="senderEmail" name="senderEmail" type="email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="field">
+            <label for="messageTheme">Topic</label>
+            <input id="messageTheme" name="messageTheme" type="text" placeholder="e.g., Collaboration, Question, Feedback">
+          </div>
+
+          <div class="field">
+            <label for="messageBody">Message</label>
+            <textarea id="messageBody" name="messageBody" rows="6" placeholder="Write your message..." required></textarea>
+          </div>
+
+          <div class="actions">
+            <button class="btn" type="submit">Send via email</button>
+            <span id="formNotice" class="muted"></span>
+          </div>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-3col">
+      <div class="footer-left">
+        Visitors: <span id="visitorCount">—</span>
+      </div>
+      <div class="footer-center">
+        <small>© 2025 Thanasis Lanaras</small>
+      </div>
+      <div class="footer-right">
+        <span class="last-updated">Last updated: <span id="lastUpdated">—</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="container">
+      <p style="color:#f88">JavaScript is disabled, so the theme switcher, contact form helper, visitors counter, and “Last updated” won’t work.</p>
+    </div>
+  </noscript>
+</body>
+</html>
+

@@ -1,0 +1,27 @@
+/* ========= theme-mathematics.css =========
+   Chalkboard / paper accent with clear math-ish tone
+*/
+html[data-theme="mathematics"] {
+  --bg: #0f1113;             /* dark slate */
+  --fg: #f2f2f0;             /* paper white */
+  --muted: #cfcfcf;
+  --accent: #ffd166;         /* warm pastel */
+  --card: #14181d;           /* slightly lighter slate */
+  --border: #2a2f36;
+  --shadow: 0 12px 36px rgba(0,0,0,0.28);
+
+  --font-body: "Latin Modern", "Computer Modern Sans", "Noto Sans", system-ui, sans-serif;
+  --btn-fg: #1b1e23;
+  --btn-bg: var(--accent);
+  --btn-bg-hover: #ffe099;
+  --link-hover: #ffe6ad;
+}
+
+/* Subtle grid backdrop for a “graph paper” feel */
+html[data-theme="mathematics"] body {
+  background-image:
+    linear-gradient(transparent 23px, rgba(255,255,255,0.03) 24px),
+    linear-gradient(90deg, transparent 23px, rgba(255,255,255,0.03) 24px);
+  background-size: 24px 24px, 24px 24px;
+}
+

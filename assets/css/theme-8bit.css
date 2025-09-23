@@ -1,0 +1,29 @@
+/* ========= theme-8bit.css =========
+   Pixel / CRT vibe
+*/
+@font-face {
+  font-family: "PressStart2P";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/pressstart2p/v11/e3t4euO8KX-1GE1xG6bQZA.woff2") format("woff2");
+}
+
+html[data-theme="8bit"] {
+  --bg: #0a0a0a;
+  --fg: #e8e8e8;
+  --muted: #c7c7c7;
+  --accent: #ffd34e;
+  --card: #141414;
+  --border: #2c2c2c;
+
+  --font-body: "PressStart2P", monospace;
+  --btn-fg: #1a1a1a;
+  --btn-bg: var(--accent);
+  --btn-bg-hover: #ffe07d;
+  --link-hover: #ffe394;
+}
+
+html[data-theme="8bit"] .card { image-rendering: pixelated; border-radius: 0; }
+html[data-theme="8bit"] .btn { border: 2px solid var(--fg); padding: 8px 12px; border-radius: 0; }
+
