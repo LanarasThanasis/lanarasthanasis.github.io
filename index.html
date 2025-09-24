@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="professional">
+<html lang="en" data-theme="mathematics">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -8,27 +8,24 @@
 
   <title>Thanasis Lanaras — Portfolio</title>
 
-  <!-- Favicon (JS will swap this based on theme) -->
-  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicons/favicon-512-professional.png">
+  <!-- Favicon (swapped by theme-toggle.js) -->
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/favicons/favicon-512-mathematics.png">
 
-  <!-- Base + themes -->
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/theme-professional.css">
-  <link rel="stylesheet" href="assets/css/theme-fallout.css">
-  <link rel="stylesheet" href="assets/css/theme-8bit.css">
-  <link rel="stylesheet" href="assets/css/theme-hacker.css">
-  <link rel="stylesheet" href="assets/css/theme-mathematics.css">
+  <!-- Base + ONLY the three themes you want -->
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/theme-mathematics.css">
+  <link rel="stylesheet" href="./assets/css/theme-fallout.css">
+  <link rel="stylesheet" href="./assets/css/theme-8bit.css">
 
-
-  <script defer src="assets/js/theme-toggle.js"></script>
-  <script defer src="assets/js/site.js"></script>
+  <script defer src="./assets/js/theme-toggle.js"></script>
+  <script defer src="./assets/js/site.js"></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container">
       <h1 class="site-title">Thanasis Lanaras</h1>
       <nav class="nav">
-        <button id="themeBtn" aria-label="Switch theme">Theme: professional</button>
+        <button id="themeBtn" aria-label="Switch theme">Theme: mathematics</button>
         <a href="#projects">Projects</a>
         <a href="#about">About</a>
         <a href="#contact">Get in touch</a>
@@ -94,8 +91,8 @@
 
       <article class="card">
         <h4>Send a quick message</h4>
-        <!-- No-backend: opens the user's email app with prefilled content -->
         <form id="contactForm" novalidate>
+          <!-- Honeypot -->
           <input type="text" name="hp_topic" id="hp_topic" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;">
           <div class="field">
             <label for="senderEmail">Your email</label>
@@ -137,7 +134,7 @@
 
   <noscript>
     <div class="container">
-      <p style="color:#f88">JavaScript is disabled, so the theme switcher, contact form helper, visitors counter, and “Last updated” won’t work.</p>
+      <p style="color:#f88">JavaScript is disabled, so the contact form helper, visitors counter, and “Last updated” won’t work.</p>
     </div>
   </noscript>
 </body>

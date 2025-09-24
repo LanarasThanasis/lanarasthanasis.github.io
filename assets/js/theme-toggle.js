@@ -1,23 +1,21 @@
 /* theme-toggle.js
-   - Cycles through themes via button
+   - Cycles through the three allowed themes via button
    - Persists selection in localStorage
    - Switches favicon to match theme
-   - Sets <meta name="theme-color"> to --bg
+   - Updates <meta name="theme-color"> from CSS var --bg
 */
 
-const THEMES = ["professional", "fallout", "8bit", "hacker", "mathematics"];
+const THEMES = ["mathematics", "fallout", "8bit"];
 
 const FAVICONS = {
-  professional: "assets/favicons/favicon-512-professional.png",
-  fallout:      "assets/favicons/favicon-512-fallout.png",
-  "8bit":       "assets/favicons/favicon-512-8bit.png",
-  hacker:       "assets/favicons/favicon-512-hacker.png",
-  mathematics:  "assets/favicons/favicon-512-mathematics.png",
+  mathematics: "./assets/favicons/favicon-512-mathematics.png",
+  fallout:     "./assets/favicons/favicon-512-fallout.png",
+  "8bit":      "./assets/favicons/favicon-512-8bit.png",
 };
 
 function setTheme(theme) {
   const html = document.documentElement;
-  if (!THEMES.includes(theme)) theme = THEMES[0];
+  if (!THEMES.includes(theme)) theme = THEMES[0]; // default to mathematics
   html.setAttribute("data-theme", theme);
   localStorage.setItem("theme", theme);
   setFavicon(theme);
@@ -36,7 +34,7 @@ function updateButton(theme) {
 }
 
 function setFavicon(theme) {
-  const href = FAVICONS[theme] || FAVICONS["professional"];
+  const href = FAVICONS[theme] || FAVICONS["mathematics"];
   let link = document.querySelector("link[rel~='icon']");
   if (!link) {
     link = document.createElement("link");
@@ -57,9 +55,11 @@ function setThemeColorFromComputed() {
   meta.setAttribute("content", bg);
 }
 
+// Initialize
 (function init() {
   const saved = localStorage.getItem("theme");
-  const initial = saved && THEMES.includes(saved) ? saved : document.documentElement.getAttribute("data-theme") || THEMES[0];
+  const initialAttr = document.documentElement.getAttribute("data-theme");
+  const initial = saved && THEMES.includes(saved) ? saved : (THEMES.includes(initialAttr) ? initialAttr : THEMES[0]);
   setTheme(initial);
 
   const btn = document.getElementById("themeBtn");
