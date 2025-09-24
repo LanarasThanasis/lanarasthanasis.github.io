@@ -4,14 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description" content="Thanasis Lanaras — Portfolio (GitHub Pages)" />
-  
-
   <title>Thanasis Lanaras — Portfolio</title>
 
-  <!-- Favicon (swapped by theme-toggle.js) -->
-  
-
-  <!-- Base + ONLY the three themes you want -->
   <link rel="stylesheet" href="./assets/css/base.css">
   <link rel="stylesheet" href="./assets/css/theme-mathematics.css">
   <link rel="stylesheet" href="./assets/css/theme-fallout.css">
@@ -19,41 +13,48 @@
 
   <script defer src="./assets/js/theme-toggle.js"></script>
   <script defer src="./assets/js/site.js"></script>
-  <!-- BEGIN: Theme-aware Favicons & UI Colors -->
-  <!-- PNG favicons (Mathematics default) -->
+
+  <!-- Favicons (Mathematics default) -->
   <link id="icon-16" rel="icon" type="image/png" sizes="16x16" href="assets/favicons/mathematics/mathematics-png/favicon-16-mathematics.png">
   <link id="icon-32" rel="icon" type="image/png" sizes="32x32" href="assets/favicons/mathematics/mathematics-png/favicon-32-mathematics.png">
   <link id="icon-64" rel="icon" type="image/png" sizes="64x64" href="assets/favicons/mathematics/mathematics-png/favicon-64-mathematics.png">
   <link id="icon-128" rel="icon" type="image/png" sizes="128x128" href="assets/favicons/mathematics/mathematics-png/favicon-128-mathematics.png">
   <link id="icon-256" rel="icon" type="image/png" sizes="256x256" href="assets/favicons/mathematics/mathematics-png/favicon-256-mathematics.png">
   <link id="icon-512" rel="icon" type="image/png" sizes="512x512" href="assets/favicons/mathematics/mathematics-png/favicon-512-mathematics.png">
-  <!-- ICO (legacy) -->
   <link id="icon-ico" rel="icon" href="assets/favicons/mathematics/mathematics-favicon.ico">
-  <!-- SVG (crisp on high-DPI) -->
   <link id="icon-svg" rel="icon" type="image/svg+xml" href="assets/favicons/mathematics/favicon-512-mathematics.svg">
-  <!-- Apple Touch Icon (iOS) -->
   <link id="apple-touch-icon" rel="apple-touch-icon" href="assets/favicons/mathematics/mathematics-png/favicon-512-mathematics.png">
-  <!-- Safari pinned tab -->
   <link id="icon-mask" rel="mask-icon" href="assets/favicons/mathematics/favicon-512-mathematics.svg" color="#0a0a0a">
-  <!-- Mobile browser UI color -->
   <meta id="meta-theme-color" name="theme-color" content="#0a0a0a">
-  <!-- END: Theme-aware Favicons & UI Colors -->
 </head>
 <body>
-  <header class="site-header">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" role="banner">
     <div class="container">
       <h1 class="site-title">Thanasis Lanaras</h1>
-      <nav class="nav">
-        <button id="themeBtn" aria-label="Switch theme">Theme: mathematics</button>
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-        <a href="#contact">Get in touch</a>
-        <a href="https://github.com/LanarasThanasis" target="_blank" rel="noopener">GitHub</a>
+
+      <nav class="nav" aria-label="Primary">
+        <button id="navToggle"
+                class="nav__toggle"
+                aria-expanded="false"
+                aria-controls="primary-menu"
+                aria-label="Toggle navigation">
+          ☰ Menu
+        </button>
+
+        <div id="primary-menu" class="nav__menu">
+          <button id="themeBtn" class="nav__theme" aria-label="Switch theme">Theme: mathematics</button>
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href="#contact">Get in touch</a>
+          <a href="https://github.com/LanarasThanasis" target="_blank" rel="noopener">GitHub</a>
+        </div>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section id="hero">
       <h2>Mathematician → Software Developer</h2>
       <p>Python • C • Algorithms • Problem solving</p>
@@ -111,7 +112,6 @@
       <article class="card">
         <h4>Send a quick message</h4>
         <form id="contactForm" novalidate>
-          <!-- Honeypot -->
           <input type="text" name="hp_topic" id="hp_topic" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;">
           <div class="field">
             <label for="senderEmail">Your email</label>
@@ -156,6 +156,37 @@
       <p style="color:#f88">JavaScript is disabled, so the contact form helper, visitors counter, and “Last updated” won’t work.</p>
     </div>
   </noscript>
+
+  <!-- Fixed: reliably open/close mobile menu -->
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const btn = document.getElementById('navToggle');
+      const menu = document.getElementById('primary-menu');
+      if (!btn || !menu) return;
+
+      function openMenu() {
+        btn.setAttribute('aria-expanded', 'true');
+        html.setAttribute('data-nav-open', 'true');   // ensure value is "true"
+      }
+      function closeMenu() {
+        btn.setAttribute('aria-expanded', 'false');
+        html.removeAttribute('data-nav-open');
+      }
+
+      btn.addEventListener('click', () => {
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+        isOpen ? closeMenu() : openMenu();
+      });
+
+      // Close menu when a link is tapped on mobile
+      menu.addEventListener('click', (e) => {
+        if (e.target.tagName === 'A' && window.matchMedia('(max-width: 799px)').matches) {
+          closeMenu();
+        }
+      });
+    }());
+  </script>
 </body>
 </html>
 
