@@ -20,6 +20,7 @@
   <link id="apple-touch-icon" rel="apple-touch-icon" href="assets/favicons/mathematics/mathematics-png/favicon-256-mathematics.png">
 
   <script src="assets/js/splash.js"></script>
+  <script defer src="assets/js/notify.js"></script>
 </head>
 <body>
   <main class="splash">
@@ -63,12 +64,13 @@
     <div>
       <p class="splash__name">Thanasis Lanaras</p>
       <h1>Under construction</h1>
-      <p class="splash__text">I’m rebuilding my portfolio. Until it’s ready, you can find me here:</p>
+      <p class="splash__text">I’m rebuilding my portfolio. Until it’s ready, you can find me on GitHub and LinkedIn.</p>
     </div>
 
     <div class="splash__links">
       <a class="btn" href="https://github.com/LanarasThanasis">GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/thanasis-lanaras">LinkedIn</a>
+      <button type="button" id="notifyOpen" class="btn btn--outline" aria-haspopup="dialog" hidden>Notify me</button>
     </div>
 
     <div id="themeSwitcher" class="switcher" role="group" aria-label="Theme" hidden>
@@ -77,5 +79,22 @@
       <button type="button" data-set-theme="8bit" aria-pressed="false">8-bit</button>
     </div>
   </main>
+
+  <dialog id="notifyDialog" class="notify" aria-labelledby="notifyTitle">
+    <form id="notifyForm">
+      <h2 id="notifyTitle">Notify me</h2>
+      <div class="notify__fields">
+        <label for="notifyEmail">Get one email when the site is live.</label>
+        <input id="notifyEmail" type="email" autocomplete="email" placeholder="you@example.com"
+               pattern=".+@.+[.].+" title="An email address like you@example.com" required autofocus>
+        <p class="notify__privacy">Your address reaches my inbox through Cloudflare and Resend. I’ll use it only for this email, then delete it. To be removed sooner, message me on LinkedIn.</p>
+      </div>
+      <p id="notifyStatus" class="notify__status" role="status"></p>
+      <div class="notify__actions">
+        <button type="submit" id="notifySubmit" class="btn">Notify me</button>
+        <button type="button" id="notifyClose" class="btn btn--outline">Cancel</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>
