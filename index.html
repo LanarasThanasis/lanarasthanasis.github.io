@@ -1,3 +1,7 @@
+---
+# Jekyll fills in ?v= on the CSS and JS links with the build time, so browsers
+# never pair a new page with styles or scripts cached from the previous version.
+---
 <!doctype html>
 <html lang="en" data-theme="mathematics">
 <head>
@@ -8,19 +12,19 @@
   <meta id="meta-theme-color" name="theme-color" content="#0f1113">
 
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/theme-mathematics.css">
-  <link rel="stylesheet" href="assets/css/theme-fallout.css">
-  <link rel="stylesheet" href="assets/css/theme-8bit.css">
+  <link rel="stylesheet" href="assets/css/base.css?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="assets/css/theme-mathematics.css?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="assets/css/theme-fallout.css?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="assets/css/theme-8bit.css?v={{ site.time | date: '%s' }}">
   <!-- After the theme files, so these working fonts win over their dead font URLs -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=Share+Tech+Mono&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/splash.css">
+  <link rel="stylesheet" href="assets/css/splash.css?v={{ site.time | date: '%s' }}">
 
   <link id="icon" rel="icon" type="image/png" href="assets/favicons/mathematics/mathematics-png/favicon-32-mathematics.png">
   <link id="apple-touch-icon" rel="apple-touch-icon" href="assets/favicons/mathematics/mathematics-png/favicon-256-mathematics.png">
 
-  <script src="assets/js/splash.js"></script>
-  <script defer src="assets/js/notify.js"></script>
+  <script src="assets/js/splash.js?v={{ site.time | date: '%s' }}"></script>
+  <script defer src="assets/js/notify.js?v={{ site.time | date: '%s' }}"></script>
 </head>
 <body>
   <main class="splash">
