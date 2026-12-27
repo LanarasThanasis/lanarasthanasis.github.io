@@ -1,0 +1,90 @@
+/* ========= splash.css =========
+   "Under construction" page. Colours come from theme-*.css. */
+
+html[data-theme="mathematics"] { --font-display: "Latin Modern Roman", "STIX Two Text", Cambria, Georgia, serif; }
+/* The font URL in theme-8bit.css is dead, so use the Google Fonts family. */
+html[data-theme="8bit"] { --font-body: "Press Start 2P", monospace; }
+
+.splash {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  min-height: 100vh;
+  min-height: 100svh;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+.splash h1 {
+  margin: 0 0 14px;
+  font-family: var(--font-display, var(--font-body));
+  font-size: clamp(2.1rem, 9vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.splash__name { margin: 0 0 10px; color: var(--accent); }
+.splash__text { margin: 0; max-width: 46ch; color: var(--muted); }
+
+.splash__links { display: flex; flex-wrap: wrap; gap: 12px; }
+.splash__links .btn { min-width: 120px; text-align: center; }
+.splash a:focus-visible,
+.splash button:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+/* One illustration per theme, all the same size so switching doesn't jump */
+.scene {
+  display: none;
+  width: 100%;
+  aspect-ratio: 480 / 200;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.scene svg { display: block; width: 100%; height: 100%; }
+html[data-theme="mathematics"] .scene--mathematics,
+html[data-theme="fallout"] .scene--fallout,
+html[data-theme="8bit"] .scene--8bit { display: block; }
+
+/* Switcher */
+.switcher { display: flex; flex-wrap: wrap; gap: 8px; }
+.switcher[hidden] { display: none; }
+.switcher button {
+  min-height: 44px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: .9rem;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.switcher button:hover { color: var(--fg); border-color: var(--accent); }
+.switcher button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+
+/* Mathematics: a curve closing in on its limit */
+.scene--mathematics text { fill: var(--muted); font: italic 16px var(--font-display); }
+.curve { stroke-dasharray: 1; animation: draw 2s ease-out; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* Fallout: terminal */
+.scene--fallout { border-radius: 0; }
+.scene--fallout text { fill: var(--accent); font: 17px var(--font-body); white-space: pre; }
+.cursor { animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* 8-bit: brick wall, one brick short */
+html[data-theme="8bit"] .splash h1 { font-size: clamp(1.35rem, 6.2vw, 2.4rem); font-weight: 400; line-height: 1.35; }
+html[data-theme="8bit"] .splash__name { font-size: .85rem; }
+html[data-theme="8bit"] .splash__text { font-size: .75rem; line-height: 2; }
+html[data-theme="8bit"] .splash .btn { padding: 13px 14px; font-size: .75rem; font-weight: 400; }
+html[data-theme="8bit"] .switcher button { font-size: .65rem; border-width: 2px; border-radius: 0; }
+.scene--8bit { border-width: 2px; border-radius: 0; }
+.brick--drop { animation: drop 3s steps(6) infinite; }
+@keyframes drop { from { transform: translateY(-88px); } 50%, to { transform: translateY(0); } }
+
+@media (forced-colors: active) {
+  .switcher button[aria-pressed="true"] { border: 3px solid Highlight; }
+}
