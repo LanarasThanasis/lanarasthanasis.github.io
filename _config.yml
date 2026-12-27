@@ -1,0 +1,15 @@
+# GitHub Pages runs Jekyll on this repo. While the splash page is up, these
+# files stay in the repo but are not published. _portfolio.html (the real
+# homepage) is skipped automatically because its name starts with "_".
+#
+# To bring the portfolio back:
+#   1. git mv index.html _splash.html
+#   2. git mv _portfolio.html index.html
+#   3. delete this file
+#
+# Don't add a .nojekyll file: it would publish everything.
+exclude:
+  - README.md
+  - assets/js/nav.js
+  - assets/js/site.js
+  - assets/js/theme-toggle.js

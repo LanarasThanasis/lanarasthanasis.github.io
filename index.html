@@ -1,168 +1,81 @@
 <!doctype html>
 <html lang="en" data-theme="mathematics">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="description" content="Thanasis Lanaras — Portfolio (GitHub Pages)" />
-  <title>Thanasis Lanaras — Portfolio</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Thanasis Lanaras | Under construction</title>
+  <meta name="description" content="Thanasis Lanaras's portfolio is being rebuilt. In the meantime, find me on GitHub and LinkedIn.">
+  <meta id="meta-theme-color" name="theme-color" content="#0f1113">
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/theme-mathematics.css">
+  <link rel="stylesheet" href="assets/css/theme-fallout.css">
+  <link rel="stylesheet" href="assets/css/theme-8bit.css">
+  <!-- After the theme files, so these working fonts win over their dead font URLs -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=Share+Tech+Mono&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/splash.css">
 
+  <link id="icon" rel="icon" type="image/png" href="assets/favicons/mathematics/mathematics-png/favicon-32-mathematics.png">
+  <link id="apple-touch-icon" rel="apple-touch-icon" href="assets/favicons/mathematics/mathematics-png/favicon-256-mathematics.png">
 
-  <link rel="stylesheet" href="./assets/css/base.css">
-  <link rel="stylesheet" href="./assets/css/theme-mathematics.css">
-  <link rel="stylesheet" href="./assets/css/theme-fallout.css">
-  <link rel="stylesheet" href="./assets/css/theme-8bit.css">
-
-  <script defer src="./assets/js/theme-toggle.js"></script>
-  <script defer src="./assets/js/nav.js"></script>
-  <script defer src="./assets/js/site.js"></script>
-
-  <!-- Favicons (Mathematics default) -->
-  <link id="icon-16" rel="icon" type="image/png" sizes="16x16" href="assets/favicons/mathematics/mathematics-png/favicon-16-mathematics.png">
-  <link id="icon-32" rel="icon" type="image/png" sizes="32x32" href="assets/favicons/mathematics/mathematics-png/favicon-32-mathematics.png">
-  <link id="icon-64" rel="icon" type="image/png" sizes="64x64" href="assets/favicons/mathematics/mathematics-png/favicon-64-mathematics.png">
-  <link id="icon-128" rel="icon" type="image/png" sizes="128x128" href="assets/favicons/mathematics/mathematics-png/favicon-128-mathematics.png">
-  <link id="icon-256" rel="icon" type="image/png" sizes="256x256" href="assets/favicons/mathematics/mathematics-png/favicon-256-mathematics.png">
-  <link id="icon-512" rel="icon" type="image/png" sizes="512x512" href="assets/favicons/mathematics/mathematics-png/favicon-512-mathematics.png">
-  <link id="icon-ico" rel="icon" href="assets/favicons/mathematics/mathematics-favicon.ico">
-  <link id="icon-svg" rel="icon" type="image/svg+xml" href="assets/favicons/mathematics/favicon-512-mathematics.svg">
-  <link id="apple-touch-icon" rel="apple-touch-icon" href="assets/favicons/mathematics/mathematics-png/favicon-512-mathematics.png">
-  <link id="icon-mask" rel="mask-icon" href="assets/favicons/mathematics/favicon-512-mathematics.svg" color="#0a0a0a">
-  <meta id="meta-theme-color" name="theme-color" content="#0a0a0a">
+  <script src="assets/js/splash.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header" role="banner">
-    <div class="container">
-      <h1 class="site-title">Thanasis Lanaras</h1>
-
-      <nav class="nav" aria-label="Primary">
-        <button id="navToggle"
-                class="nav__toggle"
-                aria-expanded="false"
-                aria-controls="primary-menu"
-                aria-label="Toggle navigation">
-          ☰ Menu
-        </button>
-
-        <div id="primary-menu" class="nav__menu">
-          <a href="#projects">Projects</a>
-          <a href="#about">About</a>
-          <a href="#contact">Get in touch</a>
-          <a href="https://github.com/LanarasThanasis" target="_blank" rel="noopener">GitHub</a>
-          <button id="themeBtn" class="nav__theme" aria-label="Switch theme">Theme: mathematics</button>
-        </div>
-      </nav>
+  <main class="splash">
+    <!-- Decorative: one scene per theme, shown by splash.css -->
+    <div aria-hidden="true">
+      <div class="scene scene--mathematics">
+        <svg viewBox="0 0 480 200">
+          <path d="M50 20V160H450" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+          <path d="M50 48H450" stroke="var(--muted)" stroke-dasharray="6 6"/>
+          <path class="curve" pathLength="1" d="M50 160.0 55 155.2 60 150.7 65 146.3 70 142.1 75 138.1 80 134.3 85 130.6 90 127.1 95 123.7 100 120.5 105 117.4 110 114.5 115 111.6 120 108.9 125 106.3 130 103.9 135 101.5 140 99.2 145 97.0 150 94.9 155 92.9 160 91.0 165 89.2 170 87.4 175 85.8 180 84.2 185 82.6 190 81.2 195 79.7 200 78.4 205 77.1 210 75.9 215 74.7 220 73.5 225 72.5 230 71.4 235 70.4 240 69.5 245 68.5 250 67.7 255 66.8 260 66.0 265 65.3 270 64.5 275 63.8 280 63.2 285 62.5 290 61.9 295 61.3 300 60.7 305 60.2 310 59.7 315 59.2 320 58.7 325 58.2 330 57.8 335 57.4 340 57.0 345 56.6 350 56.2" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="350" cy="56.2" r="6" fill="var(--accent)"/>
+          <text x="450" y="36" text-anchor="end">finished</text>
+          <text x="350" y="84" text-anchor="middle">today</text>
+          <text x="450" y="182" text-anchor="end">time</text>
+        </svg>
+      </div>
+      <div class="scene scene--fallout">
+        <svg viewBox="0 0 480 200">
+          <text x="24" y="44">&gt; OPEN PORTFOLIO</text>
+          <text x="24" y="74">  ACCESS DELAYED</text>
+          <text x="24" y="104">  REASON: UNDER CONSTRUCTION</text>
+          <text x="24" y="134">  PLEASE STAND BY</text>
+          <text x="24" y="168">&gt;</text>
+          <rect class="cursor" x="42" y="154" width="10" height="17" fill="var(--accent)"/>
+        </svg>
+      </div>
+      <div class="scene scene--8bit">
+        <svg viewBox="0 0 480 200" shape-rendering="crispEdges">
+          <path fill="var(--border)" d="M0 184h480v16H0z"/>
+          <path fill="#b5532f" d="M160 168h38v14h-38zM200 168h38v14h-38zM240 168h38v14h-38zM280 168h38v14h-38zM320 168h38v14h-38zM360 168h38v14h-38zM400 168h38v14h-38zM440 168h38v14h-38zM180 152h38v14h-38zM220 152h38v14h-38zM260 152h38v14h-38zM300 152h38v14h-38zM340 152h38v14h-38zM380 152h38v14h-38zM420 152h38v14h-38zM160 136h38v14h-38zM200 136h38v14h-38zM240 136h38v14h-38zM280 136h38v14h-38zM320 136h38v14h-38zM360 136h38v14h-38zM400 136h38v14h-38zM440 136h38v14h-38zM180 120h38v14h-38zM220 120h38v14h-38zM260 120h38v14h-38zM300 120h38v14h-38zM340 120h38v14h-38zM380 120h38v14h-38zM420 120h38v14h-38zM160 104h38v14h-38zM200 104h38v14h-38zM240 104h38v14h-38zM320 104h38v14h-38zM360 104h38v14h-38zM400 104h38v14h-38zM440 104h38v14h-38z"/>
+          <path class="brick--drop" fill="#e07a4b" d="M280 104h38v14h-38z"/>
+          <path fill="var(--accent)" d="M82 112h24v6h-24zM76 118h36v6h-36zM70 124h48v6h-48z"/>
+          <path fill="#e0ac7e" d="M76 130h6v6h-6zM88 130h12v6h-12zM106 130h6v6h-6zM76 136h36v6h-36zM70 154h6v6h-6zM112 154h6v6h-6z"/>
+          <path fill="#141414" d="M82 130h6v6h-6zM100 130h6v6h-6z"/>
+          <path fill="#4f8fe0" d="M82 142h24v6h-24zM76 148h36v6h-36zM76 154h36v6h-36zM82 160h24v6h-24z"/>
+          <path fill="#8a8a8a" d="M82 166h6v6h-6zM100 166h6v6h-6zM82 172h6v6h-6zM100 172h6v6h-6zM76 178h12v6h-12zM100 178h12v6h-12z"/>
+        </svg>
+      </div>
     </div>
-  </header>
 
-  <main id="main">
-    <section id="hero">
-      <h2>Mathematician → Software Developer</h2>
-      <p>Python • C • Algorithms • Problem solving</p>
-      <p><a class="btn" href="#projects">See what I’m building</a></p>
-    </section>
+    <div>
+      <p class="splash__name">Thanasis Lanaras</p>
+      <h1>Under construction</h1>
+      <p class="splash__text">I’m rebuilding my portfolio. Until it’s ready, you can find me here:</p>
+    </div>
 
-    <h3 class="section-title" id="projects">Projects</h3>
-    <section class="grid">
-      <article class="card" role="status" aria-live="polite">
-        <h4>Work in progress</h4>
-        <p>
-          I’m actively curating and polishing my repositories. This section will soon feature a
-          handful of focused projects that reflect my interests in algorithms, Python/C, and
-          practical tooling. For now, you can browse everything on
-          <a class="btn" href="https://github.com/LanarasThanasis" target="_blank" rel="noopener">GitHub</a>.
-        </p>
-      </article>
-    </section>
+    <div class="splash__links">
+      <a class="btn" href="https://github.com/LanarasThanasis">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/thanasis-lanaras">LinkedIn</a>
+    </div>
 
-    <h3 class="section-title" id="about">About</h3>
-    <section class="grid">
-      <article class="card">
-        <h4>Hello there!</h4>
-        <p>
-          I’m Thanasis, a mathematics (soon-to-be) graduate pivoting into software development. I’m
-          passionate about coding and problem solving, and driven by curiosity and a love of learning.
-          I’m eager to delve deeper into the world of programming—building projects that are clear,
-          useful, and well-crafted.
-        </p>
-      </article>
-    </section>
-
-    <h3 class="section-title" id="contact">Get in touch</h3>
-    <section class="grid">
-      <article class="card">
-        <h4>Contact details</h4>
-        <ul class="contact-list">
-          <li>
-            Email:
-            <a id="contactEmail" href="mailto:thanasis.d.lanaras@gmail.com">thanasis.d.lanaras@gmail.com</a>
-            <button class="copy-btn" data-copy="thanasis.d.lanaras@gmail.com" aria-label="Copy email">Copy</button>
-          </li>
-          <li>
-            LinkedIn:
-            <a href="https://www.linkedin.com/in/thanasis-lanaras" target="_blank" rel="noopener">linkedin.com/in/thanasis-lanaras</a>
-          </li>
-          <li>
-            Mobile:
-            <a href="tel:+30[removed]">+30 [removed]</a>
-            <button class="copy-btn" data-copy="+30[removed]" aria-label="Copy phone">Copy</button>
-          </li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <h4>Send a quick message</h4>
-        <form id="contactForm" novalidate>
-          <input type="text" name="hp_topic" id="hp_topic" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;">
-          <div class="field">
-            <label for="senderEmail">Your email</label>
-            <input id="senderEmail" name="senderEmail" type="email" placeholder="you@example.com" required>
-          </div>
-
-          <div class="field">
-            <label for="messageTheme">Topic</label>
-            <input id="messageTheme" name="messageTheme" type="text" placeholder="e.g., Collaboration, Question, Feedback">
-          </div>
-
-          <div class="field">
-            <label for="messageBody">Message</label>
-            <textarea id="messageBody" name="messageBody" rows="6" placeholder="Write your message..." required></textarea>
-          </div>
-
-          <div class="actions">
-            <button class="btn" type="submit">Send via email</button>
-            <span id="formNotice" class="muted"></span>
-          </div>
-        </form>
-      </article>
-    </section>
+    <div id="themeSwitcher" class="switcher" role="group" aria-label="Theme" hidden>
+      <button type="button" data-set-theme="mathematics" aria-pressed="true">Mathematics</button>
+      <button type="button" data-set-theme="fallout" aria-pressed="false">Fallout</button>
+      <button type="button" data-set-theme="8bit" aria-pressed="false">8-bit</button>
+    </div>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-3col">
-      <div class="footer-left">
-        Visitors: <span id="visitorCount">—</span>
-      </div>
-      <div class="footer-center">
-        <small>© 2025 Thanasis Lanaras</small>
-      </div>
-      <div class="footer-right">
-        <span class="last-updated">Last updated: <span id="lastUpdated">—</span></span>
-      </div>
-    </div>
-  </footer>
-
-  <noscript>
-    <div class="container">
-      <p style="color:#f88">JavaScript is disabled, so the contact form helper, visitors counter, and “Last updated” won’t work.</p>
-    </div>
-  </noscript>
 </body>
 </html>
-
