@@ -85,6 +85,81 @@ html[data-theme="8bit"] .switcher button { font-size: .65rem; border-width: 2px;
 .brick--drop { animation: drop 3s steps(6) infinite; }
 @keyframes drop { from { transform: translateY(-88px); } 50%, to { transform: translateY(0); } }
 
+/* "Notify me" box */
+.btn { font-family: inherit; font-size: 1rem; line-height: 1.5; cursor: pointer; }
+.btn--outline { color: var(--accent); background: transparent; box-shadow: inset 0 0 0 2px var(--accent); }
+.btn--outline:hover { color: var(--btn-fg); }
+.btn[hidden] { display: none; }
+.btn:disabled { opacity: .6; cursor: wait; }
+
+.splash { transition: filter .25s ease-out; }
+html:has(.notify[open]) { overflow: hidden; }
+html:has(.notify[open]) .splash { filter: blur(6px); }
+.notify {
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  padding: 0; /* notify.js relies on the form covering the whole box */
+  overflow: auto;
+  color: var(--fg);
+  background: var(--card);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+}
+.notify::backdrop {
+  background: rgba(0, 0, 0, .55);
+  animation: fade .25s ease-out;
+}
+.notify form { padding: 24px; }
+.notify h2 { margin: 0 0 8px; font-family: var(--font-display, var(--font-body)); font-size: 1.6rem; line-height: 1.25; }
+.notify label { display: block; margin-bottom: 14px; color: var(--muted); }
+.notify input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 16px; /* smaller text makes iOS zoom in */
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+}
+.notify input:focus-visible,
+.notify button:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.notify__privacy { margin: 12px 0 0; color: var(--muted); font-size: .85rem; }
+.notify__status { margin: 14px 0 0; color: var(--accent); }
+.notify__status:empty { display: none; }
+.notify__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.is-done .notify__fields,
+.is-done [type="submit"] { display: none; }
+
+html[data-theme="fallout"] .notify,
+html[data-theme="fallout"] .notify input,
+html[data-theme="8bit"] .notify,
+html[data-theme="8bit"] .notify input { border-radius: 0; }
+html[data-theme="8bit"] .notify { border-width: 4px; }
+html[data-theme="8bit"] .notify h2 { font-size: 1.1rem; font-weight: 400; }
+html[data-theme="8bit"] .notify :is(label, .notify__status) { font-size: .75rem; line-height: 1.8; }
+html[data-theme="8bit"] .notify input { font-family: var(--font-mono); } /* the pixel font cuts off long addresses */
+html[data-theme="8bit"] .notify__privacy { font-size: .65rem; line-height: 1.9; }
+html[data-theme="8bit"] .notify .btn { padding: 13px 14px; font-size: .75rem; font-weight: 400; }
+
+/* Opening: a growing circle, a CRT switching on, a sprite popping up in steps */
+html[data-theme="mathematics"] .notify[open] { animation: circle .5s ease-out; }
+html[data-theme="fallout"] .notify[open] { animation: crt .4s ease-out; }
+html[data-theme="8bit"] .notify[open] { animation: pop .35s steps(5); }
+@keyframes fade { from { opacity: 0; } }
+@keyframes circle { from { clip-path: circle(0 at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+@keyframes crt {
+  from { transform: scale(0, .01); }
+  50% { transform: scale(1, .01); }
+}
+@keyframes pop { from { transform: translateY(60px) scale(.2); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .notify::backdrop { animation: none; } /* base.css's "*" rule misses ::backdrop */
+}
+
 @media (forced-colors: active) {
   .switcher button[aria-pressed="true"] { border: 3px solid Highlight; }
 }
