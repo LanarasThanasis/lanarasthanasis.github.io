@@ -5,8 +5,8 @@
 (function () {
   const CONTACT_URL = "https://tl-portfolio-worker.lanarasthanasis.workers.dev/contact";
   const TURNSTILE_URL = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-  // Public by design. This is Cloudflare's always-pass TEST key: replace before going live.
-  const TURNSTILE_SITE_KEY = "1x00000000000000000000AA";
+  // Public by design. The matching secret key lives only in the Worker.
+  const TURNSTILE_SITE_KEY = "0x4AAAAAAHEueAK0U8d8IEkv";
 
   const openBtn = document.getElementById("notifyOpen");
   const dialog = document.getElementById("notifyDialog");
