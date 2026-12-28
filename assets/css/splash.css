@@ -127,6 +127,7 @@ html:has(.notify[open]) .splash { filter: blur(6px); }
 .notify input:focus-visible,
 .notify button:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 .notify__privacy { margin: 12px 0 0; color: var(--muted); font-size: .85rem; }
+.notify__check.is-shown { margin-top: 14px; }
 .notify__status { margin: 14px 0 0; color: var(--accent); }
 .notify__status:empty { display: none; }
 .notify__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
