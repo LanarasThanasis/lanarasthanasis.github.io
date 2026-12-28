@@ -12,7 +12,7 @@ It runs on **GitHub Pages** with a **Cloudflare Worker backend** for dynamic fea
 - Multiple themes (Professional, Fallout, 8-bit, Hacker, Mathematics)
 - Dynamic favicon switching per theme
 - Auto-updating “Last updated” footer
-- Contact section with email/phone + one-click copy buttons
+- Contact section with email + one-click copy button
 - Contact form powered by a Cloudflare Worker + Resend (emails delivered directly to my inbox)
 - Visitor counter stored in Cloudflare KV
 

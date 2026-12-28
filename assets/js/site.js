@@ -3,7 +3,7 @@
        • Visitor counter (/hit)
        • Contact form email sending (/contact)
    - Updates "Last updated"
-   - Enables copy buttons for email/phone
+   - Enables the email copy button
 */
 
 const WORKER_BASE = "https://tl-portfolio-worker.lanarasthanasis.workers.dev";
