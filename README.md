@@ -1,6 +1,6 @@
 # Thanasis Lanaras — Portfolio
 
-**Live site:** [https://lanarasthanasis.github.io](https://lanarasthanasis.github.io)
+**Live site:** [https://lanarasthanasis.com](https://lanarasthanasis.com)
 
 This is my personal portfolio, built to showcase my work and experiments as I move from mathematics into software development.  
 It runs on **GitHub Pages** with a **Cloudflare Worker backend** for dynamic features.
