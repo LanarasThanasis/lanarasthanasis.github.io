@@ -27,6 +27,12 @@ html[data-theme="8bit"] { --font-body: "Press Start 2P", monospace; }
 .splash__name { margin: 0 0 10px; color: var(--accent); }
 .splash__text { margin: 0; max-width: 46ch; color: var(--muted); }
 
+/* One message per theme */
+.quip { display: none; }
+html[data-theme="mathematics"] .quip--mathematics,
+html[data-theme="fallout"] .quip--fallout,
+html[data-theme="8bit"] .quip--8bit { display: inline; }
+
 .splash__links { display: flex; flex-wrap: wrap; gap: 12px; }
 .splash__links .btn { min-width: 120px; text-align: center; }
 .splash a:focus-visible,
