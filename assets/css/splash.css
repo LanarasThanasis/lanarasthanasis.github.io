@@ -64,12 +64,57 @@ html[data-theme="8bit"] .scene--8bit { display: block; }
   font-size: .9rem;
   color: var(--muted);
   background: transparent;
-  border: 1px solid var(--border);
+  border: 1px solid var(--muted);
   border-radius: 10px;
   cursor: pointer;
 }
 .switcher button:hover { color: var(--fg); border-color: var(--accent); }
-.switcher button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.switcher button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* Speech bubble pointing at the switcher */
+.hint {
+  position: relative;
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  margin-bottom: -12px; /* closer to the buttons than the usual gap */
+  padding-left: 14px;
+  font-size: .9rem;
+  color: var(--fg);
+  background: var(--card);
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  animation: nudge 1.2s ease-in-out 1s 3;
+}
+.hint[hidden] { display: none; }
+.hint p { margin: 0; }
+.hint button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font: 1.4rem/1 system-ui, sans-serif;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.hint button:hover { color: var(--accent); }
+.hint::after { /* the tip, above the second button */
+  content: "";
+  position: absolute;
+  left: 160px;
+  bottom: -8px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+html[data-theme="fallout"] .hint,
+html[data-theme="8bit"] .hint { border-radius: 0; }
+html[data-theme="8bit"] .hint { font-size: .65rem; animation-timing-function: steps(3); }
+@keyframes nudge { 50% { transform: translateY(6px); } }
 
 /* Mathematics: a curve closing in on its limit */
 .scene--mathematics text { fill: var(--muted); font: italic 16px var(--font-display); }
