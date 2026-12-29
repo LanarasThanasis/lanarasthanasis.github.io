@@ -83,6 +83,12 @@
       <button type="button" id="notifyOpen" class="btn btn--outline" aria-haspopup="dialog" hidden>Notify me</button>
     </div>
 
+    <!-- splash.js shows this until the visitor picks a theme or closes it -->
+    <div id="themeHint" class="hint" hidden>
+      <p>Psst... try another theme!</p>
+      <button type="button" id="themeHintClose" aria-label="Close this tip">×</button>
+    </div>
+
     <div id="themeSwitcher" class="switcher" role="group" aria-label="Theme" hidden>
       <button type="button" data-set-theme="mathematics" aria-pressed="true">Mathematics</button>
       <button type="button" data-set-theme="fallout" aria-pressed="false">Fallout</button>
