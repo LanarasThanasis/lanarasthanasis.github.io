@@ -36,8 +36,7 @@
     // A saved theme means this visitor already knows the switcher.
     const hint = document.getElementById("themeHint");
     hint.hidden = Boolean(saved || load("themeHintClosed"));
-    // Keep its space until the next visit, so the page doesn't jump.
-    const dismissHint = () => { hint.style.visibility = "hidden"; };
+    const dismissHint = () => { hint.classList.add("is-closed"); };
     document.getElementById("themeHintClose").addEventListener("click", () => {
       save("themeHintClosed", "1");
       switcher.querySelector('[aria-pressed="true"]').focus();
